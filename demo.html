@@ -153,7 +153,12 @@
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ messages: history })
-    }).then(function(r){ return r.json(); })
+    }).then(function(r){
+      return r.text().then(function(txt){
+        try { return JSON.parse(txt); }
+        catch(e){ return { reply: 'Error HTTP ' + r.status + ' · ' + txt.slice(0, 160) }; }
+      });
+    })
       .then(function(data){
         t.remove();
         var reply = data.reply || 'No pude responder ahora mismo.';

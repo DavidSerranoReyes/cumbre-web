@@ -53,6 +53,17 @@ const json = (obj, status) => new Response(JSON.stringify(obj), {
   headers: { "content-type": "application/json; charset=utf-8" }
 });
 
+// Diagnóstico: abre /api/chat en el navegador para ver si la función existe y está configurada.
+export async function onRequestGet(context) {
+  const { env } = context;
+  return json({
+    ok: true,
+    hasKey: Boolean(env.AI_API_KEY),
+    baseUrl: env.AI_BASE_URL || "(default openai)",
+    model: env.AI_MODEL || "(default gpt-6-luna)"
+  });
+}
+
 export async function onRequestPost(context) {
   const { request, env } = context;
 
