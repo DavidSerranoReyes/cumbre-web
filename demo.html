@@ -74,6 +74,14 @@
   .note{margin-top:14px;font-size:12px;color:var(--muted);text-align:center;line-height:1.5}
   .note b{color:#C9D1D7;font-weight:600}
   @media (max-width:560px){ .body{height:340px} .intro h1{font-size:19px} }
+
+  /* modo grabación: ?rec=1 */
+  body.rec .top,body.rec .intro,body.rec .note{display:none}
+  body.rec main{padding:0}
+  body.rec .shell{max-width:560px}
+  body.rec .body{height:600px}
+  body.rec .phone{padding:11px;border-radius:46px}
+  body.rec .phone .chat{border-radius:37px}
 </style>
 </head>
 <body>
@@ -122,6 +130,9 @@
 
 <script>
 (function(){
+  if(new URLSearchParams(location.search).get('rec') === '1'){
+    document.body.classList.add('rec');
+  }
   var body = document.getElementById('body');
   var input = document.getElementById('input');
   var send = document.getElementById('send');
@@ -130,7 +141,10 @@
   var history = [];
   var busy = false;
 
+  var FIXED_HOUR = new URLSearchParams(location.search).get('hora');
+
   function clock(){
+    if(FIXED_HOUR) return FIXED_HOUR;
     var d = new Date();
     return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
   }
