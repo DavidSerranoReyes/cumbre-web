@@ -32,7 +32,7 @@ const HOTEL = {
     "Mercado de Otavalo, día completo, $95 por persona"
   ],
   disponibilidad: "Hay disponibilidad para las próximas dos semanas en todas las categorías, excepto la Suite Junior del 20 al 23 de diciembre.",
-  reservas: "El enlace de reserva es https://casa-ejemplo.test/reservar y la política de pago es 30% al reservar."
+  reservas: "El enlace de reserva es https://casaejemplo.com/reservar y la política de pago es 30% al reservar."
 };
 
 const SYSTEM = [
