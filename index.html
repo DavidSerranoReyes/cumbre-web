@@ -393,6 +393,25 @@
   }
   @media (hover:none){ .card::before,.price::before{display:none} }
 
+  /* retícula tipo bento */
+  .bento{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:6px}
+  .bento-cell{background:linear-gradient(165deg,rgba(255,255,255,.05),rgba(255,255,255,.012));
+    border:1px solid var(--line);border-radius:16px;padding:24px;min-height:150px;
+    display:flex;flex-direction:column;gap:7px;justify-content:flex-end}
+  .bento-cell.big{grid-column:span 2;grid-row:span 2;justify-content:center;padding:34px;
+    background:linear-gradient(160deg,rgba(196,99,63,.16),rgba(255,255,255,.02))}
+  .bento-cell.wide{grid-column:span 3;justify-content:center;border-color:rgba(196,99,63,.35)}
+  .bento-k{font-size:11.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--clay-soft);font-weight:600}
+  .bento-cell h3{margin:0;font-size:16px;letter-spacing:-.01em;line-height:1.25}
+  .bento-cell.big h3{font-size:clamp(22px,3vw,31px);line-height:1.12;max-width:18ch;letter-spacing:-.025em}
+  .bento-cell p{margin:0;color:var(--text-body);font-size:14px;line-height:1.45}
+  .bento-cell.big p{font-size:15.5px;max-width:44ch;color:var(--text-soft)}
+  @media (max-width:900px){
+    .bento{grid-template-columns:1fr}
+    .bento-cell.big,.bento-cell.wide{grid-column:span 1;grid-row:auto}
+    .bento-cell{min-height:0;padding:20px}
+  }
+
   .soft{color:var(--text-soft)}
   .theme{width:34px;height:34px;display:inline-grid;place-items:center;background:rgba(255,255,255,.04);
     border:1px solid var(--line);color:var(--cream);border-radius:8px;cursor:pointer;font-size:15px;line-height:1;
@@ -465,6 +484,12 @@
   [data-theme="light"] .logo .mark{color:#B8573A}
   [data-theme="light"] .price .amount,[data-theme="light"] .proof-num{color:#141A1F}
   [data-theme="light"] .calc-money{color:#141A1F}
+  [data-theme="light"] .bento-cell{background:#FFFFFF;border-color:rgba(20,26,31,.12);
+    box-shadow:0 12px 30px -24px rgba(20,26,31,.45)}
+  [data-theme="light"] .bento-cell.big{background:linear-gradient(160deg,rgba(184,87,58,.12),#FFFFFF)}
+  [data-theme="light"] .bento-cell.wide{border-color:rgba(184,87,58,.35)}
+  [data-theme="light"] .bento-cell p{color:#55626D}
+  [data-theme="light"] .bento-cell.big p{color:#3B4750}
   [data-theme="light"] .pill{background:rgba(31,138,87,.12);color:#1F8A57}
   [data-theme="light"] .lang button[aria-pressed="true"]{background:rgba(20,26,31,.08);color:#141A1F}
   [data-theme="light"] .proof-num em,[data-theme="light"] .calc-line b{color:#B8573A}
@@ -665,21 +690,35 @@
   <section id="incluye" style="background:var(--ink-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
     <div class="wrap">
       <h2 class="reveal" data-t data-en="Covers what your team cannot reach.">Cubre lo que tu equipo no alcanza.</h2>
-      <div class="include">
-        <ul class="check reveal">
-          <li data-t data-en="Answers in Spanish, English and any other language the guest writes in">Responde en español, inglés y cualquier otro idioma en que escriba el huésped</li>
-          <li data-t data-en="Availability, rates, policies, check-in and check-out">Disponibilidad, tarifas, políticas, check-in y check-out</li>
-          <li data-t data-en="Sends the booking link in the first message">Envía el enlace de reserva en el primer mensaje</li>
-          <li data-t data-en="Hands over to a human for complaints, large groups, payments and refunds">Traspaso a humano en quejas, grupos grandes, pagos y reembolsos</li>
-          <li data-t data-en="Alerts your team on WhatsApp when something needs attention">Aviso por WhatsApp a tu equipo cuando algo requiere atención</li>
-          <li data-t data-en="A panel with every conversation and its response time">Panel con todas las conversaciones y el tiempo de respuesta</li>
-          <li data-t data-en="A monthly report with the enquiries that would have been lost">Informe mensual con las consultas que se habrían perdido</li>
-          <li data-t data-en="Unlimited tone adjustments during the first month">Ajustes de tono ilimitados durante el primer mes</li>
-        </ul>
-        <div class="card reveal" style="align-self:start">
-          <h3 style="margin-bottom:12px" data-t data-en="What it does not do">Lo que no hace</h3>
-          <p style="margin-bottom:14px" data-t data-en="It does not charge, confirm payments, negotiate rates or handle large groups. When one of those appears, it alerts your team within seconds with a summary of the conversation.">No cobra, no confirma pagos, no negocia tarifas y no maneja grupos grandes. Cuando aparece uno de esos casos, avisa a tu equipo en segundos con el resumen de la conversación.</p>
-          <p data-t data-en="We would rather build a system that knows its limits than one that improvises.">Preferimos un sistema que reconoce sus límites a uno que improvisa.</p>
+      <div class="bento">
+        <div class="bento-cell big reveal">
+          <span class="bento-k" data-t data-en="Always on">Siempre disponible</span>
+          <h3 data-t data-en="It answers in the guest's language.">Responde en el idioma del huésped.</h3>
+          <p data-t data-en="Spanish, English, Portuguese or whatever they write in. No translator in between.">Español, inglés, portugués o el que escriba el huésped. Sin traductor en medio.</p>
+        </div>
+        <div class="bento-cell reveal">
+          <h3 data-t data-en="Real availability and rates">Disponibilidad y tarifas reales</h3>
+          <p data-t data-en="With the hotel's own data. It never invents a room.">Con los datos del hotel. Nunca inventa una habitación.</p>
+        </div>
+        <div class="bento-cell reveal">
+          <h3 data-t data-en="Booking link in the first message">Enlace de reserva en el primer mensaje</h3>
+          <p data-t data-en="The guest books while still interested.">El huésped reserva mientras sigue interesado.</p>
+        </div>
+        <div class="bento-cell reveal">
+          <h3 data-t data-en="Human handover">Traspaso a humano</h3>
+          <p data-t data-en="Complaints, large groups, payments and refunds go to your team with a summary.">Quejas, grupos grandes, pagos y reembolsos pasan a tu equipo con resumen.</p>
+        </div>
+        <div class="bento-cell reveal">
+          <h3 data-t data-en="Team alerts">Avisos al equipo</h3>
+          <p data-t data-en="A WhatsApp message when something needs a person.">Un WhatsApp cuando algo necesita a una persona.</p>
+        </div>
+        <div class="bento-cell reveal">
+          <h3 data-t data-en="Monthly report">Informe mensual</h3>
+          <p data-t data-en="Conversations handled, response time and bookings passed on.">Consultas atendidas, tiempo de respuesta y reservas derivadas.</p>
+        </div>
+        <div class="bento-cell wide reveal">
+          <h3 data-t data-en="What it does not do">Lo que no hace</h3>
+          <p data-t data-en="It does not charge, confirm payments, negotiate rates or handle large groups. We would rather build a system that knows its limits than one that improvises.">No cobra, no confirma pagos, no negocia tarifas y no maneja grupos grandes. Preferimos un sistema que reconoce sus límites a uno que improvisa.</p>
         </div>
       </div>
     </div>
