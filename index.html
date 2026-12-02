@@ -380,6 +380,19 @@
     .marquee-track{animation:none}
   }
 
+  /* foco que sigue al cursor (patrón de 21st.dev, en 1 KB de CSS) */
+  .card,.price{position:relative;isolation:isolate}
+  .card::before,.price::before{
+    content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;
+    background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(196,99,63,.20),transparent 62%);
+    opacity:0;transition:opacity .35s ease;
+  }
+  .card:hover::before,.price:hover::before{opacity:1}
+  [data-theme="light"] .card::before,[data-theme="light"] .price::before{
+    background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(184,87,58,.14),transparent 62%);
+  }
+  @media (hover:none){ .card::before,.price::before{display:none} }
+
   .soft{color:var(--text-soft)}
   .theme{width:34px;height:34px;display:inline-grid;place-items:center;background:rgba(255,255,255,.04);
     border:1px solid var(--line);color:var(--cream);border-radius:8px;cursor:pointer;font-size:15px;line-height:1;
@@ -971,6 +984,26 @@
     a.addEventListener('input', calc);
     b.addEventListener('input', calc);
     calc();
+  })();
+
+  // foco que sigue al cursor en tarjetas
+  (function(){
+    if(!window.matchMedia('(pointer:fine)').matches) return;
+    if(!document.querySelectorAll('.card, .price').length) return;
+    var queued = false, last = null;
+    document.addEventListener('mousemove', function(e){
+      last = e;
+      if(queued) return;
+      queued = true;
+      requestAnimationFrame(function(){
+        queued = false;
+        var el = last.target.closest ? last.target.closest('.card, .price') : null;
+        if(!el) return;
+        var r = el.getBoundingClientRect();
+        el.style.setProperty('--mx', (last.clientX - r.left) + 'px');
+        el.style.setProperty('--my', (last.clientY - r.top) + 'px');
+      });
+    }, {passive:true});
   })();
 
   // boton flotante de WhatsApp: aparece al salir del hero
