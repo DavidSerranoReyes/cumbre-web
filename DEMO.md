@@ -51,3 +51,22 @@ disponibilidad desde su PMS o desde una hoja de cálculo.
 Una conversación de 8 mensajes ronda los 4.000 tokens de entrada y 900 de salida:
 menos de un centavo con un modelo barato. Doscientas conversaciones de demo cuestan
 alrededor de un dólar.
+
+## Añadir un hotel nuevo (5 minutos)
+
+1. Abre `functions/api/hotels.js`.
+2. Copia el bloque `casa` completo.
+3. Pégalo debajo, cambia la clave (ej. `terrazas`) y rellena los datos reales.
+4. Listo: el hotel queda disponible en `cumbrehq.com/demo?h=terrazas`.
+
+No hay que tocar el motor ni el prompt. El nombre en la cabecera del chat y el título de la
+página se actualizan solos.
+
+### Qué datos pedirle al hotel
+
+- Tarifas por categoría de habitación (con impuestos o sin ellos, y si incluyen desayuno).
+- Políticas: check-in, check-out, cancelación, mascotas, niños.
+- Servicios: traslados, desayuno, estacionamiento, spa.
+- Tours o experiencias que vendan, con precio.
+- Disponibilidad de las próximas semanas, si la pueden dar.
+- Enlace de reserva y política de pago.

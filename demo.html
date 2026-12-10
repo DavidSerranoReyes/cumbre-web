@@ -135,9 +135,25 @@
 
 <script>
 (function(){
-  if(new URLSearchParams(location.search).get('rec') === '1'){
+  var PARAMS = new URLSearchParams(location.search);
+  if(PARAMS.get('rec') === '1'){
     document.body.classList.add('rec');
   }
+  var H = PARAMS.get('h') || 'casa';
+  var HOTELNAME = 'Casa Ejemplo';
+
+  fetch('/api/chat?h=' + encodeURIComponent(H))
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      if(d && d.hotel){
+        HOTELNAME = d.hotel.nombre;
+        var w = document.querySelector('.chathead .who');
+        if(w) w.textContent = d.hotel.nombre + ' · Recepción';
+        document.title = d.hotel.nombre + ' · Recepción — Cumbre';
+      }
+    })
+    .catch(function(){})
+    .then(function(){ greet(); });
   var body = document.getElementById('body');
   var input = document.getElementById('input');
   var send = document.getElementById('send');
@@ -196,7 +212,7 @@
     fetch('/api/chat', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ messages: history })
+      body: JSON.stringify({ messages: history, hotel: H })
     }).then(function(r){
       return r.text().then(function(txt){
         try { return JSON.parse(txt); }
@@ -232,12 +248,10 @@
   });
 
   function greet(){
-    var first = 'Hola 👋 Soy la recepción de Casa Ejemplo. ¿En qué fechas estás pensando?';
+    var first = 'Hola 👋 Soy la recepción de ' + HOTELNAME + '. ¿En qué fechas estás pensando?';
     add('assistant', first);
     history.push({ role: 'assistant', content: first });
   }
-
-  greet();
 })();
 </script>
 </body>
