@@ -31,6 +31,33 @@ export const HOTELS = {
     ],
     disponibilidad: "Hay disponibilidad para las próximas dos semanas en todas las categorías, excepto la Suite Junior del 20 al 23 de diciembre.",
     reservas: "El enlace de reserva es https://casaejemplo.com/reservar y la política de pago es 30% al reservar."
+  },
+  sachatamia: {
+    nombre: "Sachatamia Lodge",
+    ciudad: "Mindo, Ecuador",
+    categoria: "Lodge de bosque nublado con reserva privada",
+    habitaciones: [
+      "Cabaña para 2 personas — $188 por noche (dos noches: $376,96)",
+      "Cabaña con 20% de descuento pagando en efectivo — $151 por noche"
+    ],
+    tarifas: "Las tarifas son por cabaña para 2 personas e incluyen desayuno americano, impuestos y uso de las instalaciones.",
+    politicas: [
+      "Tarifa publicada para 2 personas por cabaña.",
+      "20% de descuento con pago en efectivo.",
+      "Política de cancelación: confirmar con el lodge antes de prometerla."
+    ],
+    servicios: [
+      "Desayuno americano incluido",
+      "Reserva privada con senderos y observación de aves",
+      "Piscina",
+      "Estacionamiento"
+    ],
+    tours: [
+      "Observación de aves en la reserva",
+      "Actividades en Mindo (tubing, mariposario, teleférico): consultar disponibilidad y precio"
+    ],
+    disponibilidad: "Confirmar disponibilidad con el lodge antes de afirmar fechas concretas.",
+    reservas: "La reserva se coordina por WhatsApp o correo con el equipo del lodge; confirmar el enlace antes de enviarlo."
   }
 };
 
