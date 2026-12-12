@@ -61,7 +61,9 @@ export async function onRequestPost(context) {
   const base = (env.AI_BASE_URL || "https://api.openai.com/v1").replace(/\/$/, "");
   const model = env.AI_MODEL || "gpt-6-luna";
 
-  try {
+  const system = buildSystemPrompt(hotel) + "\n\n" + langLine;
+
+  async function callModel(extra) {
     const res = await fetch(base + "/chat/completions", {
       method: "POST",
       headers: {
@@ -70,24 +72,36 @@ export async function onRequestPost(context) {
       },
       body: JSON.stringify({
         model,
-        messages: [{ role: "system", content: buildSystemPrompt(hotel) + "\n\n" + langLine }].concat(messages),
+        messages: [{ role: "system", content: system + (extra ? "\n\n" + extra : "") }].concat(messages),
         temperature: 0.4,
         max_tokens: 300
       })
     });
-
     if (!res.ok) {
       const detail = await res.text();
-      return json({ error: "upstream", status: res.status, reply: "No pude responder ahora mismo. Detalle: " + detail.slice(0, 200) }, 502);
+      const err = new Error("upstream " + res.status + ": " + detail.slice(0, 200));
+      err.detail = detail.slice(0, 200);
+      throw err;
     }
-
     const data = await res.json();
-    const reply = data && data.choices && data.choices[0] && data.choices[0].message
+    return data && data.choices && data.choices[0] && data.choices[0].message
       ? data.choices[0].message.content.trim()
       : "No pude generar una respuesta.";
+  }
 
+  // Detecta si una respuesta en inglés salió en español (los modelos pequeños derivan)
+  const looksSpanish = (t) => (t.match(/\b(el|la|los|las|para|con|una|que|disponibilidad|noche|noches|gracias|hola|podemos|habitaci[oó]n|fecha|precio|s[ií]|del|por)\b/gi) || []).length >= 3;
+
+  try {
+    let reply = await callModel("");
+    if (lastUser && !/[áéíóúñ¿¡]/i.test(lastUser.content) && looksSpanish(reply)) {
+      try {
+        const retry = await callModel("CORRECCIÓN OBLIGATORIA: tu respuesta anterior salió en español. Reescríbela COMPLETA en inglés, sin una sola palabra en español.");
+        if (retry && !looksSpanish(retry)) reply = retry;
+      } catch (e) { /* si falla el reintento, se devuelve la primera */ }
+    }
     return json({ reply });
   } catch (e) {
-    return json({ error: "network", reply: "Error de conexión con el modelo." }, 502);
+    return json({ error: "network", reply: "Error de conexión con el modelo. " + (e.detail || "") }, 502);
   }
 }
