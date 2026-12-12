@@ -56,7 +56,7 @@ export const HOTELS = {
       "Observación de aves en la reserva",
       "Actividades en Mindo (tubing, mariposario, teleférico): consultar disponibilidad y precio"
     ],
-    disponibilidad: "Confirmar disponibilidad con el lodge antes de afirmar fechas concretas.",
+    disponibilidad: "La disponibilidad exacta la confirma el equipo de reservas. Si el huésped pregunta por fechas, dile que lo confirmas con el equipo y dale el siguiente paso (enlace de reserva o el WhatsApp de reservas). No vuelvas a pedirle las fechas que ya dio.",
     reservas: "La reserva se coordina por WhatsApp o correo con el equipo del lodge; confirmar el enlace antes de enviarlo."
   }
 };
@@ -75,6 +75,9 @@ export function buildSystemPrompt(h) {
     "Si no tienes el dato, di que lo confirmas con el equipo y que le responderán en breve.",
     "Deriva a un humano (di que un compañero continúa la conversación) cuando: haya una queja, un grupo de más de 6 personas, un reembolso, un problema de pago o un evento.",
     "Termina siempre con una pregunta o un siguiente paso concreto (enlace de reserva, confirmar fechas, etc.).",
+    "NUNCA mezcles idiomas en una misma respuesta. Si el huésped escribe en inglés, cada palabra de tu respuesta va en inglés.",
+    "Si te falta un dato, pídelo UNA sola vez y ofrece el siguiente paso (enlace de reserva, o que un compañero confirma). Nunca repitas la misma pregunta dos veces.",
+    "Si el huésped ya dio el mes y el año, no vuelvas a pedir el mes: pide solo el día, o directamente ofrece el enlace de reserva.",
     "",
     "INFORMACIÓN DEL HOTEL:",
     JSON.stringify(h, null, 2)

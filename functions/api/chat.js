@@ -46,6 +46,18 @@ export async function onRequestPost(context) {
 
   if (!messages.length) return json({ error: "empty" }, 400);
 
+  // Refuerzo determinista del idioma: el modelo pequeño tiende a volver al español
+  const lastUser = messages.filter((m) => m.role === "user").slice(-1)[0];
+  let langLine = "";
+  if (lastUser) {
+    const t = lastUser.content;
+    const esSpanish = /[áéíóúñ¿¡]/i.test(t) ||
+      /\b(hola|gracias|disponibilidad|habitaci[oó]n|precio|noche|noches|fecha|fechas|para|quiero|tienen|hay|cu[aá]nto|personas)\b/i.test(t);
+    langLine = esSpanish
+      ? "IDIOMA OBLIGATORIO: el huésped escribe en ESPAÑOL. Toda la respuesta en español."
+      : "IDIOMA OBLIGATORIO: el huésped escribe en INGLÉS. Toda la respuesta en inglés, sin una sola palabra en español.";
+  }
+
   const base = (env.AI_BASE_URL || "https://api.openai.com/v1").replace(/\/$/, "");
   const model = env.AI_MODEL || "gpt-6-luna";
 
@@ -58,7 +70,7 @@ export async function onRequestPost(context) {
       },
       body: JSON.stringify({
         model,
-        messages: [{ role: "system", content: buildSystemPrompt(hotel) }].concat(messages),
+        messages: [{ role: "system", content: buildSystemPrompt(hotel) + "\n\n" + langLine }].concat(messages),
         temperature: 0.4,
         max_tokens: 300
       })
