@@ -75,6 +75,38 @@
   .note b{color:#C9D1D7;font-weight:600}
   @media (max-width:560px){ .body{height:340px} .intro h1{font-size:19px} }
 
+  /* apariencia WhatsApp: ?wa=1 */
+  body.wa{background:#efeae2;background-image:none;color:#111b21}
+  body.wa .top .logo{color:#075e54}
+  body.wa .back{color:#667781}
+  body.wa .intro h1{color:#111b21}
+  body.wa .intro p{color:#667781}
+  body.wa .phone{background:#d1d7db;border-color:rgba(0,0,0,.12);box-shadow:0 40px 80px -50px rgba(0,0,0,.5)}
+  body.wa .phone .chat{border-radius:32px}
+  body.wa .chat{background:#efeae2;border-color:rgba(0,0,0,.1);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+  body.wa .chathead{background:#075e54;border-bottom:none}
+  body.wa .chathead .who{color:#fff}
+  body.wa .chathead .st{color:#a7d8cf}
+  body.wa .chathead .clock{color:#a7d8cf}
+  body.wa .avatar{background:#128c7e;color:#fff}
+  body.wa .reset{color:#d9fdd3;border-color:rgba(255,255,255,.35)}
+  body.wa .reset:hover{color:#fff;border-color:#fff}
+  body.wa .body{background-image:radial-gradient(rgba(17,27,33,.045) 1px,transparent 1px)}
+  body.wa .bubble{color:#111b21;font-size:14px}
+  body.wa .bubble.guest{background:#d9fdd3}
+  body.wa .bubble.bot{background:#fff}
+  body.wa .meta{color:#667781;opacity:1}
+  body.wa .typing{background:#fff}
+  body.wa .typing i{background:#8696a0}
+  body.wa .chips button{background:#fff;border-color:#e9edef;color:#54656f}
+  body.wa .chips button:hover{border-color:#00a884;color:#111b21}
+  body.wa .foot{background:#f0f2f5;border-top:none}
+  body.wa .foot input{background:#fff;border-color:#e9edef;color:#111b21}
+  body.wa .foot button{background:#00a884}
+  body.wa .foot button:hover{background:#06cf9c}
+  body.wa .note{color:#667781}
+  body.wa .note b{color:#111b21}
+
   /* modo grabación: ?rec=1 */
   body.rec .top,body.rec .intro,body.rec .note{display:none}
   body.rec main{padding:0}
@@ -138,6 +170,9 @@
   var PARAMS = new URLSearchParams(location.search);
   if(PARAMS.get('rec') === '1'){
     document.body.classList.add('rec');
+  }
+  if(PARAMS.get('wa') === '1'){
+    document.body.classList.add('wa');
   }
   var H = PARAMS.get('h') || 'casa';
   var HOTELNAME = 'Casa Ejemplo';
