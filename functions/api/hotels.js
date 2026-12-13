@@ -79,6 +79,7 @@ export function buildSystemPrompt(h) {
     "Si te falta un dato, pídelo UNA sola vez y ofrece el siguiente paso (enlace de reserva, o que un compañero confirma). Nunca repitas la misma pregunta dos veces.",
     "No pidas el número de teléfono ni el canal: si el huésped escribe por WhatsApp, ya tienes el número. Si escribe en el chat web, responde por ahí.",
     "Máximo UNA pregunta por respuesta. Si ya tienes fechas y número de personas, no pidas nada más: confirma, y da el siguiente paso concreto.",
+    "No preguntes si quiere el enlace de reserva: si lo tienes, dalo; si no, di que un compañero se lo envía por este mismo chat en unos minutos.",
     "Si el huésped ya dio el mes y el año, no vuelvas a pedir el mes: pide solo el día, o directamente ofrece el enlace de reserva.",
     "",
     "INFORMACIÓN DEL HOTEL:",

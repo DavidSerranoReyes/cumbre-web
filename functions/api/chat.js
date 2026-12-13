@@ -89,19 +89,10 @@ export async function onRequestPost(context) {
       : "No pude generar una respuesta.";
   }
 
-  // Detecta si una respuesta en inglés salió en español (los modelos pequeños derivan)
-  const looksSpanish = (t) => (t.match(/\b(el|la|los|las|para|con|una|que|disponibilidad|noche|noches|gracias|hola|podemos|habitaci[oó]n|fecha|precio|s[ií]|del|por)\b/gi) || []).length >= 3;
-
   try {
-    let reply = await callModel("");
-    if (lastUser && !/[áéíóúñ¿¡]/i.test(lastUser.content) && looksSpanish(reply)) {
-      try {
-        const retry = await callModel("CORRECCIÓN OBLIGATORIA: tu respuesta anterior salió en español. Reescríbela COMPLETA en inglés, sin una sola palabra en español.");
-        if (retry && !looksSpanish(retry)) reply = retry;
-      } catch (e) { /* si falla el reintento, se devuelve la primera */ }
-    }
+    const reply = await callModel("");
     return json({ reply });
   } catch (e) {
-    return json({ error: "network", reply: "Error de conexión con el modelo. " + (e.detail || "") }, 502);
+    return json({ error: "network", reply: "No pude responder ahora mismo. Intenta de nuevo." }, 502);
   }
 }
