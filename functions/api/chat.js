@@ -74,8 +74,9 @@ export async function onRequestPost(context) {
         model,
         messages: [{ role: "system", content: system + (extra ? "\n\n" + extra : "") }].concat(messages),
         temperature: 0.4,
-        max_tokens: 300
-      })
+        max_tokens: 200
+      }),
+      signal: AbortSignal.timeout(20000)
     });
     if (!res.ok) {
       const detail = await res.text();

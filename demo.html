@@ -244,15 +244,25 @@
     input.value = '';
     var t = typing();
 
-    fetch('/api/chat', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ messages: history, hotel: H })
-    }).then(function(r){
-      return r.text().then(function(txt){
-        try { return JSON.parse(txt); }
-        catch(e){ return { reply: 'Error HTTP ' + r.status + ' · ' + txt.slice(0, 160) }; }
+    function post(){
+      return fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ messages: history, hotel: H })
+      }).then(function(r){
+        return r.text().then(function(txt){
+          var data;
+          try { data = JSON.parse(txt); } catch(e){ data = null; }
+          if(!data || data.error === 'network' || !data.reply){
+            throw new Error('retry');
+          }
+          return data;
+        });
       });
+    }
+
+    post().catch(function(){
+      return new Promise(function(res){ setTimeout(res, 900); }).then(post);
     })
       .then(function(data){
         t.remove();
